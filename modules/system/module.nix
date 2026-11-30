@@ -59,16 +59,9 @@
   time.timeZone = "America/Bogota";
   security.pam.services.sudo_local.touchIdAuth = true;
 
-  networking = {
-    knownNetworkServices = [
-      "Thunderbolt Bridge"
-      "Wi-Fi"
-    ];
-    dns = [
-      "2606:4700:4700::1111"
-      "2606:4700:4700::1001"
-      "1.1.1.1"
-      "1.0.0.1"
-    ];
-  };
+  # Services whose DNS nix-darwin manages; an empty dns list resets them to automatic.
+  networking.knownNetworkServices = [
+    "Thunderbolt Bridge"
+    "Wi-Fi"
+  ];
 }

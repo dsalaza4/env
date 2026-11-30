@@ -34,7 +34,7 @@ just update         # Update all flake inputs
 - **Shell**: zsh with Oh My Zsh, autosuggestions, syntax highlighting, and Starship prompt
 - **Agents**: Claude Code inside the herdr desktop app
 - **Editor**: Zed set as default for plain text and source code
-- **System**: macOS defaults (Dock, Finder, key repeat), Cloudflare DNS, Touch ID for sudo
+- **System**: macOS defaults (Dock, Finder, key repeat), Cloudflare DNS (personal), Touch ID for sudo
 - **Security**: 1Password GUI
 - **Dev tools**: direnv + nix-direnv, git with per-machine identity, Colima for containers
 - **Terminal code nav**: fuzzy file browsing, live code search, and syntax-highlighted git diffs

@@ -14,7 +14,6 @@
         cargo-dist
         coreutils
         docker-client
-        docker-compose
         gh
         glab
         gnugrep

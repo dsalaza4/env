@@ -15,7 +15,6 @@
         cf
         coreutils
         docker-client
-        docker-compose
         gh
         glab
         gnugrep
@@ -23,14 +22,10 @@
         jq
         just
         kubectl
-        nixd
-        nixfmt
         nodejs-slim
         pnpm
         python313
         rustup
-        saml2aws
-        shfmt
         sops
         terraform
         tree

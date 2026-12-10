@@ -12,6 +12,7 @@
         awscli2
         binutils
         cargo-dist
+        cf
         coreutils
         docker-client
         docker-compose

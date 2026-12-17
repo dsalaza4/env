@@ -33,6 +33,7 @@ just update         # Update all flake inputs
 
 - **Shell**: zsh with Oh My Zsh, autosuggestions, syntax highlighting, and Starship prompt
 - **Agents**: Claude Code inside the herdr desktop app
+- **Display**: HiDPI modes for non-Retina external monitors via display override plists
 - **Editor**: Zed set as default for plain text and source code
 - **System**: macOS defaults (Dock, Finder, key repeat), Cloudflare DNS (personal), Touch ID for sudo
 - **Security**: 1Password GUI

@@ -7,6 +7,7 @@ let
     terminal = import ./terminal/module.nix;
   };
   darwin = {
+    display = import ./display/module.nix;
     system = import ./system/module.nix;
   };
   packages =

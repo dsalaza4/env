@@ -22,6 +22,9 @@ in
       (pkgs.formats.json { }).generate "herdr-app-settings.json"
         {
           telemetry = false;
+          # Nix owns both binaries.
+          updates = "off";
+          core = lib.getExe pkgs.herdr-core;
           inherit font;
           ui_font = font;
           font_size = 13;

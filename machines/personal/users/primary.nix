@@ -10,6 +10,7 @@
 
       packages = with pkgs; [
         awscli2
+        bat
         binutils
         cargo-dist
         coreutils
@@ -35,8 +36,6 @@
     };
     programs = {
       agents.enable = true;
-      fuzzy.enable = true;
-      editor.enable = true;
       keys = {
         enable = true;
         hosts = {

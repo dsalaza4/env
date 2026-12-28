@@ -27,8 +27,6 @@
         systems = [ "aarch64-darwin" ];
 
         perSystem = { pkgs, ... }: {
-          packages = modules.packages pkgs;
-
           checks = {
             statix = pkgs.runCommand "statix" { buildInputs = [ pkgs.statix ]; } ''
               statix check ${./.}

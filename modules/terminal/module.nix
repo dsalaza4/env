@@ -27,7 +27,7 @@
         sessionVariables = {
           # awscli2 pipes every command through less unless this is empty
           AWS_PAGER = "";
-          EDITOR = "hx";
+          EDITOR = "vim";
         };
         oh-my-zsh = {
           enable = true;

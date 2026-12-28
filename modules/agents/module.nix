@@ -4,35 +4,23 @@
   pkgs,
   ...
 }:
-let
-  font = "FiraCode Nerd Font Mono";
-in
 {
-  options.programs.agents.enable = lib.mkEnableOption "agents — Claude Code inside the herdr desktop app";
+  options.programs.agents.enable = lib.mkEnableOption "agents — the Claude desktop app with Claude Code settings";
 
   config = lib.mkIf config.programs.agents.enable {
-    nixpkgs.config.allowUnfreePredicate = pkg: lib.getName pkg == "claude-code";
+    nixpkgs.config.allowUnfreePredicate = pkg: lib.getName pkg == "claude-desktop";
 
-    home.packages = [ pkgs.herdr-desktop ];
+    home.packages = [ (pkgs.callPackage ./claude-desktop.nix { }) ];
 
-    programs.claude-code.enable = true;
+    # `claude --desktop` only finds the app at /Applications/Claude.app.
+    home.activation.claudeDesktopLink = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      run ln -sfn "${config.home.homeDirectory}/Applications/Home Manager Apps/Claude.app" /Applications/Claude.app
+    '';
 
-    # Read-only, so in-app zoom changes last until restart.
-    xdg.configFile."herdr-app/settings.json".source =
-      (pkgs.formats.json { }).generate "herdr-app-settings.json"
-        {
-          telemetry = false;
-          # Nix owns both binaries.
-          updates = "off";
-          core = lib.getExe pkgs.herdr-core;
-          inherit font;
-          ui_font = font;
-          font_size = 13;
-          appearance = "system";
-          theme = {
-            light = "paper";
-            dark = "ink";
-          };
-        };
+    programs.claude-code = {
+      enable = true;
+      # Claude Desktop bundles its own Claude Code; keep only settings and skills.
+      package = null;
+    };
   };
 }

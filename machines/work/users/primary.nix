@@ -10,6 +10,7 @@
 
       packages = with pkgs; [
         awscli2
+        bat
         binutils
         cargo-dist
         cf
@@ -38,8 +39,6 @@
     programs = {
       agents.enable = true;
       claude-code.skills = ./skills;
-      fuzzy.enable = true;
-      editor.enable = true;
       keys = {
         enable = true;
         hosts = {

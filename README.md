@@ -39,14 +39,12 @@ As much as possible is kept as code. The exceptions are 1Password and Google Chr
 which are installed through company device management.
 
 - **Shell**: zsh with Oh My Zsh, autosuggestions, syntax highlighting, and Starship prompt
-- **Agents**: Claude Code inside the herdr desktop app
+- **Agents**: the Claude desktop app, with Claude Code settings and skills
 - **Display**: HiDPI modes for non-Retina external monitors via display override plists
-- **Editor**: Helix (`hx`) set as `$EDITOR`, with a theme that follows the macOS appearance
+- **Editor**: Vim set as `$EDITOR`
 - **System**: macOS defaults (Dock, Finder, key repeat), Cloudflare DNS (personal), Touch ID for sudo
 - **Security**: SSH logins and commit signing through 1Password
 - **Dev tools**: direnv + nix-direnv, git with per-machine identity, Colima for containers
-- **Terminal code nav**: fuzzy file browsing, live code search, and syntax-highlighted git diffs
-  via the [fuzzy module](./modules/fuzzy)
 
 ## Structure
 
@@ -58,10 +56,8 @@ machines/
   work/            # Same layout without 1Password GUI and Chrome, plus Claude Code skills
   test/            # Minimal CI config
 modules/
-  agents/          # Claude Code and herdr
+  agents/          # Claude desktop app and Claude Code
   display/         # HiDPI display overrides
-  editor/          # Helix
-  fuzzy/           # File browsing, code search, git diffs
   keys/            # SSH and commit signing keys
   system/          # macOS system defaults
   terminal/        # zsh and Starship

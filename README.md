@@ -35,14 +35,15 @@ just update         # Update all flake inputs
 ## What's configured
 
 Applies to `personal` and `work` unless noted; `test` only installs `just`.
+As much as possible is kept as code. The exceptions are 1Password and Google Chrome on `work`,
+which are installed through company device management.
 
 - **Shell**: zsh with Oh My Zsh, autosuggestions, syntax highlighting, and Starship prompt
 - **Agents**: Claude Code inside the herdr desktop app
 - **Display**: HiDPI modes for non-Retina external monitors via display override plists
 - **Editor**: Helix (`hx`) set as `$EDITOR`, with a theme that follows the macOS appearance
 - **System**: macOS defaults (Dock, Finder, key repeat), Cloudflare DNS (personal), Touch ID for sudo
-- **Security**: SSH logins and commit signing through 1Password. This config installs the
-  1Password app on `personal`; on `work` it is installed through company device management
+- **Security**: SSH logins and commit signing through 1Password
 - **Dev tools**: direnv + nix-direnv, git with per-machine identity, Colima for containers
 - **Terminal code nav**: fuzzy file browsing, live code search, and syntax-highlighted git diffs
   via the [fuzzy module](./modules/fuzzy)
@@ -54,7 +55,7 @@ machines/
   personal/
     users/         # Home Manager user config
     package-managers/  # Home Manager settings, 1Password GUI
-  work/            # Same layout without 1Password GUI, plus Claude Code skills
+  work/            # Same layout without 1Password GUI and Chrome, plus Claude Code skills
   test/            # Minimal CI config
 modules/
   agents/          # Claude Code and herdr

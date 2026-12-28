@@ -1,5 +1,14 @@
-{ pkgs, primaryUser, ... }:
 {
+  lib,
+  pkgs,
+  primaryUser,
+  ...
+}:
+{
+  # GUI sessions can set $USER to an account alias (e.g. the SSO email), which
+  # breaks nix-darwin's "/etc/profiles/per-user/$USER" PATH entry.
+  environment.profiles = lib.mkOrder 900 [ "/etc/profiles/per-user/${primaryUser.username}" ];
+
   system = {
     stateVersion = 6;
     primaryUser = primaryUser.username;

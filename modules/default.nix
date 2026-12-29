@@ -1,6 +1,7 @@
 let
   home-manager = {
     agents = import ./agents/module.nix;
+    core = import ./core/module.nix;
     keys = import ./keys/module.nix;
     terminal = import ./terminal/module.nix;
   };

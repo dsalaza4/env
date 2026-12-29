@@ -40,6 +40,14 @@
     };
   };
 
+  users.users.${primaryUser.username}.home = "/Users/${primaryUser.username}";
+
+  home-manager = {
+    useUserPackages = true;
+    useGlobalPkgs = true;
+    backupFileExtension = "bak";
+  };
+
   nix.enable = false;
 
   launchd.daemons.nix-gc = {

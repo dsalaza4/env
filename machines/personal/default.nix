@@ -3,9 +3,10 @@
   imports = [
     inputs.home-manager.darwinModules.home-manager
 
-    ./package-managers
     ./users
   ];
+
+  programs._1password-gui.enable = true;
 
   networking.dns = [
     "2606:4700:4700::1111"

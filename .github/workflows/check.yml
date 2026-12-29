@@ -1,0 +1,28 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: DeterminateSystems/nix-installer-action@main
+
+      - name: Lint and formatting
+        run: nix flake check --print-build-logs
+
+      - name: Evaluate machines
+        run: |
+          for machine in personal work test; do
+            nix eval --raw ".#darwinConfigurations.$machine.system.drvPath"
+            echo
+          done

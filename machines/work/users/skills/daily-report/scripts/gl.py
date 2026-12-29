@@ -68,6 +68,43 @@ def window(day):
     return lo, hi
 
 
+def day_events(day):
+    lo, hi = window(day)
+    before = (day + datetime.timedelta(days=2)).isoformat()
+    after = (day - datetime.timedelta(days=1)).isoformat()
+    fetched = get_all(f"users/{USER_ID}/events?after={after}&before={before}&per_page=100")
+    if fetched and len(fetched) % 100 == 0 and min(e["created_at"] for e in fetched) > lo:
+        print("WARNING: events may be truncated")
+    return sorted((e for e in fetched if lo <= e["created_at"] < hi), key=lambda e: e["created_at"])
+
+
+def my_mrs(day, events):
+    """The user's MRs touched on the day, and those only known to be touched after it."""
+    lo, hi = window(day)
+    iids, branches = set(), set()
+    for e in events:
+        if e["project_id"] != int(PROJECT):
+            continue
+        note = e.get("note") or {}
+        if e.get("target_type") == "MergeRequest":
+            iids.add(e["target_iid"])
+        elif note.get("noteable_type") == "MergeRequest":
+            iids.add(note["noteable_iid"])
+        elif e.get("push_data"):
+            branches.add(e["push_data"]["ref"])
+
+    touched, later = [], []
+    for m in get_all(
+        f"projects/{PROJECT}/merge_requests?author_id={USER_ID}"
+        f"&updated_after={lo}&created_before={hi}&per_page=100&scope=all"
+    ):
+        stamps = (m["created_at"], m["updated_at"], m["merged_at"], m["closed_at"])
+        in_day = any(s and lo <= s < hi for s in stamps)
+        known = in_day or m["iid"] in iids or m["source_branch"] in branches
+        (touched if known else later).append(m)
+    return sorted(touched, key=lambda m: m["iid"]), sorted(later, key=lambda m: m["iid"])
+
+
 def strip_component(title):
     return re.sub(r"^\[[^\]]+\]\s*", "", title)
 

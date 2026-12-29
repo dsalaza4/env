@@ -4,9 +4,20 @@
   ...
 }:
 {
-  options.programs.terminal.enable = lib.mkEnableOption "terminal — zsh with Starship";
+  options.programs.terminal.enable = lib.mkEnableOption "terminal — zsh with Starship and a Terminal.app profile";
 
   config = lib.mkIf config.programs.terminal.enable {
+    targets.darwin.defaults."com.apple.Terminal" = {
+      "Default Window Settings" = "env";
+      "Startup Window Settings" = "env";
+    };
+
+    # `targets.darwin.defaults` would replace every other profile. With no colors
+    # set, this one follows the macOS light and dark appearance.
+    home.activation.terminalProfile = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      run /usr/bin/defaults write com.apple.Terminal "Window Settings" -dict-add env "$(cat ${./env.terminal})"
+    '';
+
     programs = {
       starship = {
         enable = true;

@@ -61,7 +61,7 @@ modules/
   display/         # HiDPI display overrides
   keys/            # SSH and commit signing keys
   system/          # macOS system defaults and Home Manager settings
-  terminal/        # zsh and Starship
+  terminal/        # zsh, Starship and the Terminal.app profile
 flake.nix          # Flake inputs and darwinConfigurations
 justfile           # Build commands
 install.sh         # Bootstrap script

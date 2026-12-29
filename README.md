@@ -30,6 +30,7 @@ Run these from a clone of this repo:
 just build          # Rebuild personal (default)
 just build work     # Rebuild work machine
 just update         # Update all flake inputs
+just update claude-desktop  # Update one package not covered by nixpkgs
 ```
 
 ## What's configured

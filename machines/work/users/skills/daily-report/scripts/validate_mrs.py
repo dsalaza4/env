@@ -7,14 +7,12 @@ conventions (60-character titles, the prose budget).
 """
 
 import datetime
-import json
-import os
 import re
 import subprocess
 import sys
 
-PROJECT = os.environ.get("REPORT_PROJECT", "20741933")
-USER_ID = os.environ.get("REPORT_USER_ID", "2925119")
+import gl
+
 TITLE_RE = re.compile(r"^([a-z]+)\\([a-z]+)\(([a-z]+)\): (#\d+) (.+)$")
 FOOTER = "\n---\nThese checklists"
 STATE = {"merged": "MERGED", "opened": "PENDING", "closed": "REJECTED"}
@@ -26,7 +24,7 @@ def glab(path):
 
 
 def template_values():
-    template = glab(f"projects/{PROJECT}/repository/files/.git-commit-template/raw?ref=trunk")
+    template = glab(f"projects/{gl.PROJECT}/repository/files/.git-commit-template/raw?ref=trunk")
     values = {}
     for key in ("product", "type", "scope"):
         line = next(l for l in template.splitlines() if l.startswith(f"# {key}:"))
@@ -103,13 +101,9 @@ def check(mr, valid):
 
 def main():
     day = datetime.date.fromisoformat(sys.argv[1])
-    after = f"{day.isoformat()}T05:00:00Z"
-    mrs = json.loads(glab(
-        f"projects/{PROJECT}/merge_requests?author_id={USER_ID}"
-        f"&updated_after={after}&per_page=100&scope=all"
-    ))
+    mrs, later = gl.my_mrs(day, gl.day_events(day))
     valid = template_values()
-    for mr in sorted(mrs, key=lambda m: m["iid"]):
+    for mr in mrs:
         title, hard, soft = check(mr, valid)
         verdict = "FAIL" if hard else ("WARN" if soft else "OK")
         print(f"{mr['iid']} {STATE[mr['state']]:8s} {verdict:4s} | {title}")
@@ -117,7 +111,12 @@ def main():
             print(f"      HARD  {finding}")
         for finding in soft:
             print(f"      soft  {finding}")
+    if later:
+        print("left out, only known to be touched after this day:", *[m["iid"] for m in later])
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except gl.ApiError as error:
+        sys.exit(f"ERROR: {error}")

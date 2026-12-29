@@ -68,12 +68,7 @@ class Sweep:
 
     @section("EVENTS")
     def events_section(self):
-        before = (self.day + datetime.timedelta(days=2)).isoformat()
-        after = (self.day - datetime.timedelta(days=1)).isoformat()
-        fetched = gl.get_all(f"users/{gl.USER_ID}/events?after={after}&before={before}&per_page=100")
-        if fetched and len(fetched) % 100 == 0 and min(e["created_at"] for e in fetched) > self.lo:
-            print("WARNING: events may be truncated")
-        self.events = sorted((e for e in fetched if self.in_day(e["created_at"])), key=lambda e: e["created_at"])
+        self.events = gl.day_events(self.day)
         for e in self.events:
             if e["action_name"] in NOISE:
                 continue
@@ -83,13 +78,12 @@ class Sweep:
 
     @section("MY MRs TOUCHED")
     def mine_section(self):
-        self.mine = sorted(gl.get_all(
-            f"projects/{gl.PROJECT}/merge_requests?author_id={gl.USER_ID}"
-            f"&updated_after={self.lo}&per_page=100&scope=all"
-        ), key=lambda m: m["iid"])
+        self.mine, later = gl.my_mrs(self.day, self.events)
         for m in self.mine:
             print(m["iid"], STATE[m["state"]], "| created", m["created_at"][:19], "| merged", str(m["merged_at"])[:19])
             print("   ", m["title"])
+        if later:
+            print("left out, only known to be touched after this day:", *[m["iid"] for m in later])
 
     def issue_moves(self):
         moves = {}

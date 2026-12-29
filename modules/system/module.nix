@@ -52,6 +52,7 @@
 
   launchd.daemons.nix-gc = {
     script = ''
+      : > /var/log/nix-gc.log
       /nix/var/nix/profiles/default/bin/nix-env --delete-generations --profile /nix/var/nix/profiles/system +5
       /nix/var/nix/profiles/default/bin/nix-collect-garbage
       /nix/var/nix/profiles/default/bin/nix-store --optimise

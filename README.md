@@ -52,14 +52,14 @@ which are installed through company device management.
 machines/
   personal/
     users/         # Home Manager user config
-    package-managers/  # Home Manager settings, 1Password GUI
-  work/            # Same layout without 1Password GUI and Chrome, plus Claude Code skills
+  work/            # Same layout, plus Claude Code skills
   test/            # Minimal CI config
 modules/
   agents/          # Claude desktop app and Claude Code
+  core/            # Shared command-line tools, git, direnv and Colima
   display/         # HiDPI display overrides
   keys/            # SSH and commit signing keys
-  system/          # macOS system defaults
+  system/          # macOS system defaults and Home Manager settings
   terminal/        # zsh and Starship
 flake.nix          # Flake inputs and darwinConfigurations
 justfile           # Build commands

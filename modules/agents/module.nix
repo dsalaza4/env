@@ -19,8 +19,6 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    nixpkgs.config.allowUnfreePredicate = pkg: lib.getName pkg == "claude-desktop";
-
     home.packages = [ (pkgs.callPackage ./claude-desktop.nix { }) ];
 
     programs.claude-code = {

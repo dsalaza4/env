@@ -1,38 +1,14 @@
 { pkgs, primaryUser, ... }:
 {
-  users.users = {
-    ${primaryUser.username}.home = "/Users/${primaryUser.username}";
-  };
-
   home-manager.users.${primaryUser.username} = {
     home = {
       stateVersion = "25.11";
 
       packages = with pkgs; [
-        awscli2
-        bat
-        cargo-dist
         cf
-        coreutils
-        docker-client
-        gh
-        glab
-        gnugrep
-        htop
-        jq
-        just
         kubectl
-        nodejs-slim
-        pnpm
-        python313
-        rustup
         sops
         terraform
-        tree
-        unzip
-        wget
-        yq
-        zoom-us
       ];
     };
     programs = {
@@ -40,6 +16,8 @@
         enable = true;
         skills = ./skills;
       };
+      core.enable = true;
+      git.settings.user = { inherit (primaryUser) name email; };
       keys = {
         enable = true;
         hosts = {
@@ -52,28 +30,6 @@
         };
       };
       terminal.enable = true;
-      direnv = {
-        enable = true;
-        enableZshIntegration = true;
-        nix-direnv.enable = true;
-      };
-      git = {
-        enable = true;
-        settings = {
-          user = {
-            inherit (primaryUser) name;
-            inherit (primaryUser) email;
-          };
-        };
-      };
-    };
-    services.colima = {
-      enable = true;
-      profiles.default = {
-        isActive = true;
-        isService = true;
-        setDockerHost = true;
-      };
     };
   };
 }

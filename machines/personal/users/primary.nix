@@ -11,7 +11,6 @@
       packages = with pkgs; [
         awscli2
         bat
-        binutils
         cargo-dist
         coreutils
         docker-client

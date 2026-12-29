@@ -11,7 +11,6 @@
       packages = with pkgs; [
         awscli2
         bat
-        binutils
         cargo-dist
         cf
         coreutils
@@ -37,8 +36,10 @@
       ];
     };
     programs = {
-      agents.enable = true;
-      claude-code.skills = ./skills;
+      agents = {
+        enable = true;
+        skills = ./skills;
+      };
       keys = {
         enable = true;
         hosts = {

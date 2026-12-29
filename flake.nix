@@ -24,9 +24,16 @@
         modules = import ./modules;
       in
       {
-        systems = [ "aarch64-darwin" ];
+        systems = [
+          "aarch64-darwin"
+          "x86_64-linux" # CI checks
+        ];
 
-        perSystem = { pkgs, ... }: {
+        perSystem = { pkgs, system, ... }: {
+          packages = pkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
+            inherit (inputs.nix-darwin.packages.${system}) darwin-rebuild;
+          };
+
           checks = {
             statix = pkgs.runCommand "statix" { buildInputs = [ pkgs.statix ]; } ''
               statix check ${./.}
